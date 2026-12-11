@@ -1,0 +1,23 @@
+class Solution {
+public:
+    vector<int>dp;
+    int n;
+    int rob(vector<int>& nums) {
+        n = nums.size();
+        dp.assign(n+1, -1);
+        return solve(nums, 0);
+    }
+    int solve(vector<int>& nums, int i) {
+        if(i >= n) {
+            return 0;
+        }
+        if(dp[i] != -1) {
+            return dp[i];
+        }
+
+        int take = nums[i]+solve(nums, i+2);
+        int notTake = solve(nums, i+1);
+
+        return dp[i] = max(take, notTake);
+    }
+};
